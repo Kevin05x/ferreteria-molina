@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferretería Molina | De la zapata al techo, en Cajamarca</title>
+<meta name="claude:search" content="Maqueta de página web de Ferretería Molina, en Cajamarca. Una casa en 3D se desarma y se construye al bajar, etapa por etapa. Permite agregar materiales a una lista, calcular ladrillos, buscar en el catálogo y preparar una cotización para WhatsApp.">
+<meta name="description" content="Arma tu lista de obra etapa por etapa y pide la cotización por WhatsApp. Ferretería Molina, Prol. Revilla Pérez 583, Cajamarca.">
+<meta name="theme-color" content="#F2552C">
+<link rel="stylesheet" href="css/fuente.css">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#catalogo">Saltar al catálogo</a>
+<canvas id="escena" aria-hidden="true"></canvas>
+<header class="barra">
+  <a class="marca" href="#inicio">Ferretería<br>Molina</a>
+  <nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#visitanos">La tienda</a></nav>
+  <button type="button" class="btn-lista" data-abrir-lista>Mi lista <output data-contador>0</output></button>
+</header>
+<nav class="avance" id="avance" aria-label="Etapas de la obra"><a href="#inicio" data-n="0"><span>Inicio</span></a><a href="#piezas" data-n="1"><span>Piezas</span></a><a href="#cimientos" data-n="2"><span>Cimientos</span></a><a href="#muros" data-n="3"><span>Muros</span></a><a href="#agua" data-n="4"><span>Agua</span></a><a href="#luz" data-n="5"><span>Luz</span></a><a href="#color" data-n="6"><span>Color</span></a><a href="#techo" data-n="7"><span>Techo</span></a><a href="#lista" data-n="8"><span>Lista</span></a></nav>
+<main>
+<div id="obra">
+<section class="etapa claro" id="inicio" data-etapa="0"><div class="fija"><div class="texto"><h1>Toda casa empieza con una lista.</h1><p>Baja y mira cómo se levanta una, de la zapata al techo. En cada etapa eliges lo que te falta y te lo cotizamos por WhatsApp.</p><div class="acciones"><a class="btn solido" href="#piezas">Empezar la obra</a><a class="btn linea" href="#catalogo">Ir al catálogo</a></div></div></div></section>
+<section class="etapa claro" id="piezas" data-etapa="1"><div class="fija"><div class="texto"><h2>Desármala y verás de qué está hecha.</h2><p>Fierro, ladrillo, tubos, cables, pintura y calamina. Todo eso cabe en un solo mensaje.</p></div></div></section>
+<section class="etapa oscuro" id="cimientos" data-etapa="2"><div class="fija"><div class="texto"><h2>Primero, lo que nadie verá.</h2><p>Zapatas, fierro y concreto. Cuando la casa esté lista no se notan, pero cargan todo lo demás.</p><div class="pedir" data-ids="cemento-extra,fierro-12,fierro-38,alambre-16"></div></div></div></section>
+<section class="etapa claro" id="muros" data-etapa="3"><div class="fija"><div class="texto"><h2>Ladrillo por ladrillo.</h2><p>¿Cuántos necesitas? Mide largo por alto de tu muro y mueve la regla.</p><div class="calculo"><label for="metros">Muro de <output id="m2">20</output> m²</label><input type="range" id="metros" min="2" max="150" value="20"><p><strong id="total-lad">780</strong> ladrillos King Kong</p><button type="button" class="btn solido" id="sumar-lad"></button><small>Cálculo aproximado de 39 por m², sin contar roturas.</small></div><div class="pedir" data-ids="cemento-sol,ladrillo-pand,badilejo"></div></div></div></section>
+<section class="etapa oscuro" id="agua" data-etapa="4"><div class="fija"><div class="texto"><h2>El agua busca su camino.</h2><p>Los tubos van antes del tarrajeo. Un codo olvidado se paga después, picando la pared.</p><div class="pedir" data-ids="tubo-agua,tubo-desague,codo-12,llave-paso,tanque"></div></div></div></section>
+<section class="etapa oscuro" id="luz" data-etapa="5"><div class="fija"><div class="texto"><h2>Que se haga la luz.</h2><p>Cable, caja, llave y foco. Prueba el interruptor.</p><button type="button" class="llave" id="llave" role="switch" aria-checked="true" aria-label="Luz de la casa"><i></i></button><p class="estado" id="llave-estado" aria-hidden="true">Encendida</p><div class="pedir" data-ids="cable-14,interruptor,tomacorriente,termomagnetica,foco-led"></div></div></div></section>
+<section class="etapa claro" id="color" data-etapa="6"><div class="fija"><div class="texto"><h2>Ahora sí, tu color.</h2><p>Elige uno y píntala.</p><div class="colores" id="colores" role="radiogroup" aria-label="Color de la casa"></div><div class="pedir" data-ids="latex-galon,latex-balde,rodillo,brocha"></div></div></div></section>
+<section class="etapa oscuro" id="techo" data-etapa="7"><div class="fija"><div class="texto"><h2>Y que llueva en Cajamarca.</h2><p>Calamina, impermeabilizante y silicona antes de la temporada, no después de la primera gotera.</p><div class="pedir" data-ids="calamina,fibrocemento,impermeabilizante,silicona"></div></div></div></section>
+<section class="etapa claro" id="lista" data-etapa="8"><div class="fija"><div class="texto"><h2>La casa ya está.</h2><p class="cierre" id="cierre"></p><div class="acciones"><button type="button" class="btn solido" data-abrir-lista>Ver mi lista</button><a class="btn linea" href="#catalogo">Seguir en el catálogo</a></div></div></div></section>
+</div>
+<section id="catalogo" class="catalogo">
+  <div class="cab"><h2>Todo lo demás está aquí.</h2>
+    <label class="buscador"><span class="oculto">Buscar en el catálogo</span><input type="search" id="buscar" placeholder="¿Qué te falta?" autocomplete="off"></label></div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+  <p class="oculto" id="resultado" role="status"></p>
+  <ul class="filas" id="rejilla"></ul>
+  <div class="vacio" id="vacio" hidden><p>No tenemos <strong id="vacio-texto"></strong> en este catálogo, pero la tienda puede conseguirlo o tenerlo.</p><button type="button" class="btn solido" id="preguntar-vacio">Preguntar por WhatsApp</button></div>
+  <p class="nota">Productos, marcas e imágenes de referencia. La tienda confirma precio y stock por WhatsApp.</p>
+</section>
+<section id="pegar" class="pegar">
+  <h2>¿El maestro ya te dio la lista?</h2>
+  <form id="form-pegar"><label for="texto-lista">Escríbela o pégala tal como está</label>
+    <textarea id="texto-lista" rows="5" placeholder="20 bolsas de cemento&#10;12 fierros de 1/2&#10;4 cientos de ladrillo"></textarea>
+    <button class="btn solido" type="submit">Enviar por WhatsApp</button><p class="aviso-campo" id="aviso-pegar" role="alert"></p></form>
+</section>
+<section id="visitanos" class="visitanos">
+  <div><h2>Prol. Revilla Pérez 583</h2><p class="grande">A media cuadra de la Vía de Evitamiento Norte, Cajamarca.</p>
+    <a class="btn solido" href="https://www.google.com/maps/search/?api=1&query=Prolongaci%C3%B3n+Revilla+P%C3%A9rez+583+Cajamarca" target="_blank" rel="noopener">Cómo llegar</a>
+    <dl><div><dt>WhatsApp</dt><dd><a href="https://wa.me/51976110210" target="_blank" rel="noopener">976 110 210</a></dd></div>
+    <div><dt>Correo</dt><dd><a href="mailto:ferreteriamolina353@gmail.com">ferreteriamolina353@gmail.com</a></dd></div>
+    <div><dt>Pagos</dt><dd>Yape, Plin y efectivo</dd></div><div><dt>Cotización</dt><dd>Vale de 24 a 48 horas</dd></div><div><dt>Horario</dt><dd>Consúltalo por WhatsApp</dd></div></dl></div>
+  <form id="form-contacto" novalidate><h3>Escríbenos</h3>
+    <label>Tu nombre <input name="nombre" autocomplete="name" required></label>
+    <label>Tu mensaje <textarea name="mensaje" rows="4" required></textarea></label>
+    <label class="check"><input type="checkbox" name="acepto" required> <span>Acepto que la tienda use estos datos solo para responderme.</span></label>
+    <button class="btn solido" type="submit">Continuar en WhatsApp</button><p class="aviso-campo" id="aviso-contacto" role="alert"></p></form>
+  <img class="fachada" src="img/tienda.webp" width="2200" height="840" loading="lazy" alt="Ilustración de una ferretería abierta al anochecer, con estantes de pintura, sacos, ladrillos y una carretilla en la vereda">
+  <p class="credito">Ilustración en 3D. No es una foto del local.</p>
+</section>
+</main>
+<footer><p class="gigante" aria-hidden="true">Molina</p><p>Maqueta académica del curso E-Business. Catálogo, marcas e ilustraciones son referenciales y deben confirmarse con el propietario.</p></footer>
+<dialog id="panel" class="panel" aria-labelledby="panel-titulo">
+  <div class="panel-cab">
+    <h2 id="panel-titulo">Mi lista</h2>
+    <button type="button" class="cerrar" data-cerrar-lista aria-label="Cerrar la lista">×</button>
+  </div>
+  <div class="panel-cuerpo">
+    <ul id="items"></ul>
+    <div class="lista-vacia" id="lista-vacia">
+      <p>Tu lista está vacía.</p>
+      <button type="button" class="btn linea" id="ir-catalogo">Ver los productos</button>
+    </div>
+  </div>
+  <form class="panel-pie" id="form-lista">
+    <label>Tu nombre (opcional) <input name="nombre" autocomplete="name"></label>
+    <label>Zona de la obra (opcional) <input name="zona"></label>
+    <button class="btn solido" type="submit" id="enviar">Enviar lista por WhatsApp</button>
+    <button type="button" class="enlace" id="vaciar">Vaciar la lista</button>
+  </form>
+</dialog>
+<dialog id="wa" class="wa" aria-labelledby="wa-titulo"><h2 id="wa-titulo">Tu mensaje está listo</h2><p id="wa-texto"></p><div class="acciones"><a id="wa-enlace" class="btn solido" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" id="wa-cerrar" class="btn linea">Volver</button></div></dialog>
+<div class="aviso-flotante" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="chat-boton" id="chat-abrir" aria-expanded="false" aria-controls="chat">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>
+  <span>Preguntar</span>
+</button>
+<section class="chat" id="chat" aria-label="Asistente de demostración" hidden>
+  <div class="chat-cab"><strong>Asistente (demostración)</strong><button type="button" class="cerrar" id="chat-cerrar" aria-label="Cerrar asistente">×</button></div>
+  <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
+  <div class="chat-rapidas" id="chat-rapidas"></div>
+  <form id="chat-form">
+    <label class="oculto" for="chat-texto">Tu pregunta</label>
+    <input id="chat-texto" autocomplete="off" placeholder="Escribe tu pregunta">
+    <button class="btn solido" type="submit">Enviar</button>
+  </form>
+</section>
+<script src="js/productos.js"></script><script src="js/dibujos.js"></script><script src="js/modelos.js"></script><script src="js/texturas.js"></script><script src="js/escena.min.js"></script><script src="js/app.js"></script>
+</body></html>
