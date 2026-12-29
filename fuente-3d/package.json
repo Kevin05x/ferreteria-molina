@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"construir":"esbuild entrada.js --bundle --minify --format=iife --outfile=../js/escena.min.js"},"dependencies":{"three":"0.188.0"},"devDependencies":{"esbuild":"0.28.2"}}
